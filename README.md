@@ -12,10 +12,9 @@
   C: 50 to 74.99
   
   F: below 50
-  
   The program should display the average marks up to two decimal places and the corresponding grade. 
   
-# Date : 
+# Date : 16/10/2026
 # Aim:
  To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
 # Algorithm:
@@ -56,7 +55,53 @@
 ### Step 11:
   Stop
 # Program:
-# Output:
+```c
+#include <stdio.h>
+
+int main()
+{
+    float m1, m2, m3, avg;
+
+    printf("Enter marks in three subjects: ");
+    scanf("%f %f %f", &m1, &m2, &m3);
+
+    avg = (m1 + m2 + m3) / 3;
+
+    printf("Average = %.2f\n", avg);
+
+    if (avg >= 90.0)
+        printf("Grade = A");
+    else if (avg >= 80.0)
+        printf("Grade = B");
+    else if (avg >= 70.0)
+        printf("Grade = C");
+    else if (avg >= 60.0)
+        printf("Grade = D");
+    else
+        printf("Grade = F");
+
+    return 0;
+}
+```
+# Output:Enter marks in three subjects: 95 90 85
+Average = 90.00
+Grade = A
+
+Enter marks in three subjects: 85 80 75
+Average = 80.00
+Grade = B
+
+Enter marks in three subjects: 75 70 65
+Average = 70.00
+Grade = C
+
+Enter marks in three subjects: 65 60 55
+Average = 60.00
+Grade = D
+
+Enter marks in three subjects: 40 45 50
+Average = 45.00
+Grade = D
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -64,7 +109,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:7
   Develop a C program to display the multiplication table of a given number (15) up to 10.
-# Date : 
+# Date : 16/10/2026
 # Aim:
  To develop a C program that prints the multiplication table of the number 15 up to 10 using a for loop.
 # Algorithm:
@@ -88,7 +133,36 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
-# Output:
+```c
+
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    printf("Multiplication Table of 15\n");
+
+    for(i = 1; i <= 10; i++)
+    {
+        printf("15 x %d = %d\n", i, 15 * i);
+    }
+
+    return 0;
+}
+```
+# Output:Multiplication Table of 15
+
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -96,7 +170,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:8
   Develop a C program to check whether a given number is prime or not.
-# Date : 
+# Date : 16/10/2026
 # Aim:
  To develop a C program that determines whether an input number is a prime number using a while loop.
 # Algorithm:
@@ -131,7 +205,49 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
-# Output:
+```c
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i = 2, flag = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if(n <= 1)
+        flag = 1;
+
+    while(i <= n / 2)
+    {
+        if(n % i == 0)
+        {
+            flag = 1;
+            break;
+        }
+        i++;
+    }
+
+    if(flag == 0)
+        printf("%d is a Prime Number", n);
+    else
+        printf("%d is Not a Prime Number", n);
+
+    return 0;
+}
+```
+# Output:Enter a number: 7
+7 is a Prime Number
+
+Enter a number: 10
+10 is Not a Prime Number
+
+Enter a number: 13
+13 is a Prime Number
+
+Enter a number: 1
+1 is Not a Prime Number
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -147,7 +263,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  4   2  
  54321
  ```
-# Date : 
+# Date : 16/10/2026
 # Aim:
  To build a C program that prints the required numeric pattern for a given value of n using nested loops.
 # Algorithm:
@@ -179,7 +295,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
-# Output:
+```c
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i, j;
+
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+
+    for(i = 1; i <= n; i++)
+    {
+        for(j = 1; j <= i; j++)
+        {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+```
+# Output:Enter the value of n: 5
+
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
